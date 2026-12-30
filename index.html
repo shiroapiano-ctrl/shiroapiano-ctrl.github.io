@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiroa's Apps</title>
+<meta name="description" content="Shiroaが作ったゲームとアプリの一覧。いつでも最新のラインナップはこちら。">
+<style>
+  :root{--bg:#0f1220;--card:#1a1f36;--card2:#212847;--text:#eef0ff;--muted:#9aa3c7;--accent:#ffb454;--accent2:#5ee1e6;--line:#2c3358}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#26306b 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+  header{text-align:center;padding:48px 16px 8px}
+  h1{margin:0;font-size:clamp(32px,7vw,52px);letter-spacing:.04em}
+  h1 .a{color:var(--accent)}
+  .sub{color:var(--muted);margin:10px 0 0;font-size:15px;line-height:1.7}
+  .count{display:inline-block;margin-top:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent2);font-size:13px;background:rgba(94,225,230,.07)}
+  main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+  h2.sec{font-size:22px;margin:28px 0 14px;display:flex;align-items:center;gap:10px}
+  h2.sec:first-child{margin-top:4px}
+  h2.sec .line{flex:1;height:1px;background:var(--line)}
+  .iconrow{display:flex;align-items:center;gap:10px}
+  .pconly{color:#ffd9a0;border:1px solid #8a6a35;background:rgba(255,180,84,.12);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .icon{font-size:34px;line-height:1}
+  .name{font-size:18px;font-weight:700;margin:10px 0 6px}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0;min-height:44px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+  .tag{color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .play{color:var(--accent);font-weight:700}
+  .new{color:#0f1220;background:var(--accent);border-radius:999px;padding:2px 10px;font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 44px;line-height:1.8}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Shiroa's <span class="a">Apps</span></h1>
+  <p class="sub">Shiroaが作ったゲームとアプリの一覧です。<br>最新のラインナップは、いつでもこのページで。</p>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <h2 class="sec">🧰 お役立ちツール<span class="line"></span></h2>
+  <div class="grid" id="gridTools"></div>
+  <h2 class="sec">🎮 ゲーム<span class="line"></span></h2>
+  <div class="grid" id="gridGames"></div>
+</main>
+<footer>
+  新しいアプリが公開されると、このページにも自動で追加されます。<br>
+  <a href="https://github.com/shiroapiano-ctrl" target="_blank" rel="noopener">GitHub: shiroapiano-ctrl</a>
+</footer>
+<script>
+const APPS = [
+  {repo:'boost-run', icon:'🏎️', name:'NEON BOOST RUN', tag:'レース', desc:'サイバーSFレース。全6コースを3周し、3位以内で次へ。コントローラーのみで全操作できます。'},
+  {repo:'Todays-cooking', cat:'tool', icon:'🍳', name:'今日の献立', tag:'アプリ', desc:'献立アプリ。人数や苦手な食材、冷蔵庫の中身に合わせて、600件のレパートリーから料理を提案します。'},
+  {repo:'toukanoMeikyu', icon:'🏰', name:'灯火の迷宮', tag:'RPG', desc:'剣と防具を身につけて進むRPG風ダンジョン。敵キャラのドット絵も一新しました。'},
+  {repo:'hidden-4coin', icon:'🪙', name:'HIDDEN', tag:'心理戦', desc:'12枚のカードにコイン4枚を仕込み、互いに当て合う心理戦。全10ターンで合計点を競います。'},
+  {repo:'brave-crash', icon:'🥊', name:'BRAVE CRASH', tag:'格闘', desc:'上段・下段攻撃と必殺技で戦う対戦格闘ゲーム。2P／CPU対戦とゲームパッドに対応。'},
+  {repo:'flip-sequence', icon:'🃏', name:'Flip Sequence', tag:'記憶', desc:'数字カードを一瞬で記憶し、伏せられたカードを1から順番にめくる記憶ゲーム。全3ステージ。'},
+  {repo:'groovestack', icon:'🥁', name:'Groove Stack', tag:'リズム', desc:'キーボードでキック・ハット・スネアなどを叩く、リズムのスコアアタックゲーム。'},
+  {repo:'R17-fighter', icon:'🚗', name:'R17 Fighter', tag:'ドライブ', desc:'レトロなロードファイター風ドライブゲーム。左右移動と加速・減速でコースを走ります。'},
+  {repo:'KurosawateiJiken', icon:'🔍', name:'黒澤邸殺人事件', tag:'推理', desc:'洋館をタップ／クリックで調べていく推理もの。'},
+  {repo:'MachinoTane', icon:'🌱', name:'まちのたね', tag:'街作り', desc:'ほっこり街作りゲーム。図鑑の要素もあります。'},
+  {repo:'Lootsignal', icon:'📡', name:'Loot Signal', tag:'探査', desc:'反応の強さを頼りにグリッドを掘り、全125種のアイテム収集を目指す探査ゲーム。'},
+  {repo:'zaihounoMeikyu', icon:'🗝️', name:'財宝の迷宮', tag:'迷宮', desc:'主観視点で地下5階を探索する迷宮ゲーム。鍵を見つけて扉を開け、財宝を目指します。'},
+  {repo:'stellarCircuit', pc:true, icon:'🚀', name:'Stellar Circuit', tag:'3Dレース', desc:'3D宇宙レース。ゴールゲートを3回くぐって完走します。ブーストとコントローラーに対応。'},
+  {repo:'GocyaBlock', icon:'🧩', name:'Gocya Block', tag:'パズル', desc:'同じ色をつなげて消す、制限時間付きのブロックパズル。'},
+  {repo:'niseMARIO', pc:true, icon:'🍄', name:'niseMARIO', tag:'アクション', desc:'横スクロールアクション。敵を踏んで倒し、コインを集めながら進みます。'},
+];
+const gridGames = document.getElementById('gridGames');
+const gridTools = document.getElementById('gridTools');
+function card(a, isNew){
+  const el = document.createElement('a');
+  el.className = 'card';
+  el.href = 'https://shiroapiano-ctrl.github.io/' + a.repo + '/';
+  el.target = '_blank'; el.rel = 'noopener';
+  el.innerHTML = '<div class="iconrow"><span class="icon">' + a.icon + '</span>'
+    + (a.pc ? '<span class="pconly">PCのみ</span>' : '') + '</div>'
+    + '<div class="name"></div><p class="desc"></p>'
+    + '<div class="meta"><span class="tag"></span>'
+    + (isNew ? '<span class="new">NEW</span>' : '<span class="play">▶ あそぶ</span>') + '</div>';
+  el.querySelector('.name').textContent = a.name;
+  el.querySelector('.desc').textContent = a.desc;
+  el.querySelector('.tag').textContent = a.tag;
+  return el;
+}
+APPS.forEach(a => (a.cat === 'tool' ? gridTools : gridGames).appendChild(card(a, false)));
+function setCount(n){ document.getElementById('count').textContent = '全 ' + n + ' 本'; }
+setCount(APPS.length);
+/* GitHubの新しいリポジトリを自動で追加（このサイト自身は除く） */
+fetch('https://api.github.com/users/shiroapiano-ctrl/repos?per_page=100&sort=updated')
+  .then(r => r.ok ? r.json() : [])
+  .then(repos => {
+    const known = new Set(APPS.map(a => a.repo));
+    let added = 0;
+    repos.forEach(r => {
+      if (known.has(r.name) || r.name === 'shiroapiano-ctrl.github.io' || r.fork) return;
+      gridGames.appendChild(card({repo:r.name, icon:'✨', name:r.name, tag:'新作', desc:r.description || '新しく公開されたアプリです。'}, true));
+      added++;
+    });
+    if (added) setCount(APPS.length + added);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
