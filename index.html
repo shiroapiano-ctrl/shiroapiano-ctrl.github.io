@@ -32,6 +32,8 @@
   .new{color:#0f1220;background:var(--accent);border-radius:999px;padding:2px 10px;font-weight:700}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 44px;line-height:1.8}
   footer a{color:var(--accent2)}
+  #toTop{position:fixed;right:16px;bottom:16px;z-index:10;border:1px solid var(--line);background:rgba(26,31,54,.92);color:var(--accent);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  #toTop:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -50,7 +52,9 @@
   新しいアプリが公開されると、このページにも自動で追加されます。<br>
   <a href="https://github.com/shiroapiano-ctrl" target="_blank" rel="noopener">GitHub: shiroapiano-ctrl</a>
 </footer>
+<button id="toTop" type="button">▲ TOPへ戻る</button>
 <script>
+document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 const APPS = [
   {repo:'boost-run', icon:'🏎️', name:'NEON BOOST RUN', tag:'レース', desc:'サイバーSFレース。全6コースを3周し、3位以内で次へ。コントローラーのみで全操作できます。'},
   {repo:'Todays-cooking', cat:'tool', icon:'🍳', name:'今日の献立', tag:'アプリ', desc:'献立アプリ。人数や苦手な食材、冷蔵庫の中身に合わせて、600件のレパートリーから料理を提案します。'},
@@ -95,7 +99,7 @@ fetch('https://api.github.com/users/shiroapiano-ctrl/repos?per_page=100&sort=upd
     const known = new Set(APPS.map(a => a.repo));
     let added = 0;
     repos.forEach(r => {
-      if (known.has(r.name) || r.name === 'shiroapiano-ctrl.github.io' || r.fork) return;
+      if (known.has(r.name) || r.name === 'shiroapiano-ctrl.github.io' || r.name === 'home' || r.fork) return;
       gridGames.appendChild(card({repo:r.name, icon:'✨', name:r.name, tag:'新作', desc:r.description || '新しく公開されたアプリです。'}, true));
       added++;
     });
